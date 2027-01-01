@@ -604,7 +604,10 @@
           tr: 'Seramik Sanatçısı · Bodrum, Türkiye',
           en: 'Ceramic Artist · Bodrum, Turkey',
         },
-        email: 'sametaygun@mu.edu.tr',
+        emails: [
+          'sametaygun@outlook.com',
+          'sametaygun@mu.edu.tr',
+        ],
         konum: {
           tr: 'Ortakent, Bodrum / Muğla, Türkiye',
           en: 'Ortakent, Bodrum / Muğla, Turkey',
@@ -678,8 +681,8 @@
             gonder: { tr: 'Mesaj Gönder', en: 'Send Inquiry' },
             basariBaslik: { tr: 'Mesajınız alındı', en: 'Inquiry received' },
             basariMetin: {
-              tr: 'Teşekkür ederim. Bu prototip önizlemesinde form demo modunda çalışmaktadır; yayına alındığında mesajlar doğrudan sametaygun@mu.edu.tr adresine iletilecektir.',
-              en: 'Thank you. In this prototype preview, the form runs in demo mode; once live, inquiries will be delivered directly to sametaygun@mu.edu.tr.',
+              tr: 'Teşekkür ederim. Doğrudan iletişim için sametaygun@outlook.com veya sametaygun@mu.edu.tr adreslerine de yazabilirsiniz.',
+              en: 'Thank you. For direct correspondence, you may also reach out via sametaygun@outlook.com or sametaygun@mu.edu.tr.',
             },
             yeniMesaj: { tr: 'Yeni mesaj yaz', en: 'Send another message' },
           },
@@ -698,10 +701,23 @@
             tr: 'Bütünde Bir Olmak',
             en: 'Being One in the Whole',
           },
-          yilAraligi: '2024 – 2026',
+          yilAraligi: '2025',
+          katalog: {
+            url: 'butunde-bir-olmak-katalog.pdf.pdf',
+            etiket: {
+              tr: 'Sergi Kataloğu (PDF)',
+              en: 'Exhibition Catalog (PDF)',
+            },
+          },
           metin: {
-            tr: 'Bütünde Bir Olmak, tekil seramik birimlerin kendi sınırlarını koruyarak ortak bir mekânsal sessizlik içinde nasıl bir araya geldiğini araştırır. Alçı kalıp sistemlerinden döküm yoluyla üretilen formlar, tekrarın getirdiği endüstriyel düzeni el müdahalesi, yüzey gerilimi ve yüksek dereceli pişirim izleriyle kırar. Her parça kendi ağırlık merkezine sahip bağımsız bir kütle gibi dursa da, galeri mekânında yan yana geldiklerinde birbirini tamamlayan mimari bir ritim kurar. Seri, bireysel olan ile kolektif bütünlük arasındaki kırılgan dengeye ve malzemenin ateş karşısındaki dönüşüm hafızasına odaklanır.',
-            en: 'Being One in the Whole investigates how singular ceramic units preserve their individual boundaries while converging into a shared spatial quietude. Produced through slip-casting in multi-part plaster molds, each form disrupts the industrial regularity of repetition through subtle hand interventions, surface tension, and high-temperature firing traces. Although every vessel or volume holds its own center of gravity, their arrangement within the gallery constructs a cohesive architectural rhythm. The series reflects on the fragile equilibrium between individuality and collective wholeness, anchored in the material memory of clay transformed by fire.',
+            tr: [
+              'Her şey, Troya’da toprağın altından çıkan bir seramik parçasıyla başladı; o an, zamanın ve insanın çamurla yazdığı ortak kaderin bir kanıtıydı. O gün anladım ki, bizden öncekilerle aynı malzemeye dokunuyor, aynı ihtiyaçlarla ona şekil veriyorduk. Bu sergi, o anın sekiz yıllık bir araştırmaya dönüşmesinin, Miken uygarlığının ticari kaygılarla ürettiği amforaların izini sürmenin ve onları bugünün diline tercüme etme arzusunun bir sonucudur. Tarihin işlevsel formları, burada yeniden yorumlanarak anlatı değeri taşıyan birer karaktere dönüşür.',
+              'Daire ve kare gibi temel geometrik yüzeyler, gündelik hayatın sınırlarını ve döngülerini temsil eden birer taşıyıcıdır. Bu tuvallerin üzerinde, endüstriyel kalıpların hassasiyeti ile el birleştirmesinin kişisel dokunuşu, özgün sırlar ve raku pişiriminin öngörülemezliği bir araya gelir. Her bir eser, farklı zamanların, farklı tekniklerin ve farklı formların bir diyalogudur. Tıpkı insanlık tarihi gibi, ayrı ayrı parçalar bir araya geldiğinde çatışmaz, aksine birbirini tamamlayarak yeni ve daha güçlü bir anlam yaratır. "Bütünde Bir Olmak", sadece seramiği aşan bir metafor değil, aynı zamanda geçmişin, bugünün ve geleceğin aynı bedende buluşarak oluşturduğu o yekpare ve bölünmez birliğin ta kendisidir.',
+            ],
+            en: [
+              'Everything began with a ceramic shard unearthed in Troy—a moment that stood as proof of a shared destiny written by time and humanity in clay. That day I realized we touch the same material and shape it through the same human needs as those who came before us. This exhibition is the outcome of transforming that moment into eight years of research, tracing the amphoras produced for trade by the Mycenaean civilization and seeking to translate them into a contemporary visual language. Here, history’s functional forms are reinterpreted into narrative characters in their own right.',
+              'Fundamental geometric surfaces such as the circle and the square act as carriers representing the boundaries and cycles of everyday life. Upon these canvases, the precision of industrial molds meets the personal gesture of hand-assembly, alongside original glazes and the unpredictability of raku firing. Each work is a dialogue across different eras, techniques, and forms. Much like human history itself, distinct parts do not collide when brought together; instead, they complete one another to create a new and stronger meaning. "Being One in the Whole" is not merely a metaphor reaching beyond ceramics, but the very embodiment of an indivisible unity where past, present, and future converge in a single body.',
+            ],
           },
           eserler: [
             {
@@ -1364,6 +1380,9 @@
       const l = state.lang;
       const activeSeries =
         SITE_ICERIK.seriler.find((s) => s.id === state.activeSeriesId) || SITE_ICERIK.seriler[0];
+      const paragraphs = Array.isArray(activeSeries.metin[l])
+        ? activeSeries.metin[l]
+        : [activeSeries.metin[l]];
 
       return `
         <section class="view-fade">
@@ -1389,7 +1408,7 @@
               .join('')}
           </div>
 
-          <!-- Seri Başlığı ve Küratöryel Metin -->
+          <!-- Seri Başlığı, Küratöryel Metin ve Katalog Bağlantısı -->
           <div class="mt-12 sm:mt-14 max-w-3xl">
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <h1 class="font-serif text-3xl sm:text-4xl font-light text-ink tracking-[0.01em]">
@@ -1397,9 +1416,31 @@
               </h1>
               <span class="text-xs tracking-[0.14em] text-stone font-light">${activeSeries.yilAraligi}</span>
             </div>
-            <p class="mt-5 text-[15px] leading-[1.8] text-stone font-light">
-              ${activeSeries.metin[l]}
-            </p>
+            <div class="mt-5 space-y-4 text-[15px] leading-[1.8] text-stone font-light">
+              ${paragraphs.map((p) => `<p>${p}</p>`).join('')}
+            </div>
+            ${
+              activeSeries.katalog
+                ? `
+              <div class="mt-7">
+                <a
+                  href="${activeSeries.katalog.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 px-5 py-2.5 border border-ink text-xs tracking-[0.12em] uppercase text-ink hover:bg-ink hover:text-gallery transition-colors"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                  ${activeSeries.katalog.etiket[l]} ↗
+                </a>
+              </div>
+            `
+                : ''
+            }
           </div>
 
           <!-- Asimetrik Galeri Izgarası -->
@@ -1498,7 +1539,7 @@
           <!-- Yalnızca Yazdırma/PDF Görünümünde Çıkan Üst Bilgi -->
           <div id="print-cv-header" class="hidden pb-6 mb-8 border-b border-ink/20">
             <h1 class="font-serif text-3xl font-normal">${SITE_ICERIK.sanatci.ad}</h1>
-            <p class="text-xs text-stone mt-1">${SITE_ICERIK.sanatci.altBaslik[l]} · ${SITE_ICERIK.sanatci.email}</p>
+            <p class="text-xs text-stone mt-1">${SITE_ICERIK.sanatci.altBaslik[l]} · ${SITE_ICERIK.sanatci.emails.join(' · ')}</p>
           </div>
 
           <!-- Başlık ve PDF İndir Butonu -->
@@ -1573,20 +1614,28 @@
 
             <div class="space-y-6 pt-6 border-t border-hairline text-sm font-light">
               <div>
-                <div class="text-[11px] tracking-[0.18em] uppercase text-stone mb-1.5">
+                <div class="text-[11px] tracking-[0.18em] uppercase text-stone mb-2">
                   ${SITE_ICERIK.ui.iletisim.epostaEtiket[l]}
                 </div>
-                <div class="flex items-center gap-3 flex-wrap">
-                  <a href="mailto:${SITE_ICERIK.sanatci.email}" class="text-ink hover:opacity-70 transition-opacity">
-                    ${SITE_ICERIK.sanatci.email}
-                  </a>
-                  <button
-                    type="button"
-                    onclick="copyEmail()"
-                    class="text-[11px] tracking-[0.1em] uppercase px-2.5 py-1 border border-hairline text-stone hover:border-ink hover:text-ink transition-colors"
-                  >
-                    ${SITE_ICERIK.ui.iletisim.kopyala[l]}
-                  </button>
+                <div class="space-y-2.5">
+                  ${SITE_ICERIK.sanatci.emails
+                    .map(
+                      (email) => `
+                    <div class="flex items-center gap-3 flex-wrap">
+                      <a href="mailto:${email}" class="text-ink hover:opacity-70 transition-opacity">
+                        ${email}
+                      </a>
+                      <button
+                        type="button"
+                        onclick="copyEmail('${email}')"
+                        class="text-[11px] tracking-[0.1em] uppercase px-2.5 py-1 border border-hairline text-stone hover:border-ink hover:text-ink transition-colors"
+                      >
+                        ${SITE_ICERIK.ui.iletisim.kopyala[l]}
+                      </button>
+                    </div>
+                  `
+                    )
+                    .join('')}
                 </div>
               </div>
 
@@ -1819,8 +1868,19 @@
       renderMain();
     }
 
-    function copyEmail() {
-      const text = SITE_ICERIK.sanatci.email;
+    function copyEmail(emailText) {
+      const text = emailText || SITE_ICERIK.sanatci.emails[0];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast(SITE_ICERIK.ui.iletisim.kopyalandi[state.lang]))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
       const tempInput = document.createElement('input');
       tempInput.value = text;
       document.body.appendChild(tempInput);
