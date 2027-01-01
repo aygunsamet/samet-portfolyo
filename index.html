@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samet Aygün — Seramik Sanatçısı / Ceramic Artist</title>
+  <meta name="description" content="Samet Aygün — Çağdaş seramik sanatı portfolyosu. Bütünde Bir Olmak ve Bütünün Bir Parçası serileri, sanatçı beyanı, CV ve iletişim." />
+
+  <!-- Google Fonts: Editorial Serif (Cormorant Garamond) + Clean Sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gallery: '#FCFCFB',
+            ink: '#191918',
+            stone: '#6E6A63',
+            hairline: '#E8E5DF',
+            surface: '#F4F2EE',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Temel tipografi ve galeri yüzeyi */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FCFCFB;
+      color: #191918;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FCFCFB;
+      color: #191918;
+      overflow-x: hidden;
+    }
+
+    /* Yumuşak görünüm geçişi */
+    .view-fade {
+      animation: galleryFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes galleryFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Galeri kartı görsel yakınlaştırma */
+    .artwork-frame img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .artwork-frame:hover img {
+      transform: scale(1.022);
+    }
+
+    /* Minimalist form alanları */
+    .minimal-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #D8D4CC;
+      border-radius: 0;
+      padding: 0.75rem 0;
+      width: 100%;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      color: #191918;
+      transition: border-color 0.25s ease;
+    }
+    .minimal-input:focus {
+      outline: none;
+      border-bottom-color: #191918;
+    }
+    .minimal-input::placeholder {
+      color: #9A958C;
+    }
+
+    /* Küratör PDF CV Yazdırma Stili */
+    @media print {
+      @page {
+        margin: 18mm 18mm 20mm 18mm;
+        size: A4 portrait;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10.5pt !important;
+      }
+      header, footer, #mobile-drawer, #lightbox, #toast, .no-print {
+        display: none !important;
+      }
+      #print-cv-header {
+        display: block !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .cv-section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#E8E5DF] selection:text-[#191918]">
+
+  <!-- ==================== ÜST MENÜ (STICKY HEADER) ==================== -->
+  <header class="sticky top-0 z-40 bg-gallery/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+      <!-- Sanatçı Adı / Ana Sayfa Bağlantısı -->
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="text-left text-sm sm:text-[15px] tracking-[0.24em] uppercase font-normal text-ink hover:opacity-70 transition-opacity focus:outline-none"
+        aria-label="Samet Aygün Ana Sayfa"
+      >
+        SAMET AYGÜN
+      </button>
+
+      <!-- Masaüstü Navigasyon + TR | EN Geçişi -->
+      <div class="hidden md:flex items-center gap-8">
+        <nav id="desktop-nav" class="flex items-center gap-7 text-[13px] tracking-[0.04em] font-light"></nav>
+
+        <div class="h-3.5 w-px bg-hairline"></div>
+
+        <!-- Dil Seçici -->
+        <div class="flex items-center gap-2 text-[12px] tracking-[0.12em]" role="group" aria-label="Dil Seçimi">
+          <button type="button" id="lang-btn-tr" onclick="setLanguage('tr')" class="transition-colors py-1 px-0.5">TR</button>
+          <span class="text-hairline select-none">|</span>
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="transition-colors py-1 px-0.5">EN</button>
+        </div>
+      </div>
+
+      <!-- Mobil Sağ Kontrol (Dil + Menü Butonu) -->
+      <div class="flex md:hidden items-center gap-4">
+        <div class="flex items-center gap-1.5 text-[12px] tracking-[0.12em]">
+          <button type="button" id="mobile-lang-tr" onclick="setLanguage('tr')" class="py-1 px-1">TR</button>
+          <span class="text-hairline">|</span>
+          <button type="button" id="mobile-lang-en" onclick="setLanguage('en')" class="py-1 px-1">EN</button>
+        </div>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu(true)"
+          class="p-2 -mr-2 text-ink hover:opacity-70 transition-opacity"
+          aria-label="Menüyü Aç"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBİL MENÜ ÇEKMECESİ ==================== -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-ink/25 backdrop-blur-[2px]"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-gallery border-l border-hairline p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-hairline">
+          <span class="text-xs tracking-[0.22em] uppercase text-stone">SAMET AYGÜN</span>
+          <button type="button" onclick="toggleMobileMenu(false)" class="p-2 -mr-2 text-ink" aria-label="Menüyü Kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <line x1="5" y1="5" x2="19" y2="19"></line>
+              <line x1="19" y1="5" x2="5" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+        <nav id="mobile-nav" class="mt-8 flex flex-col gap-5 text-base font-light tracking-[0.03em]"></nav>
+      </div>
+      <div class="pt-6 border-t border-hairline text-xs text-stone font-light">
+        Bodrum, Türkiye
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== ANA İÇERİK ALANI ==================== -->
+  <main id="app-main" class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-10 py-12 sm:py-16 md:py-20"></main>
+
+  <!-- ==================== ALT BİLGİ (FOOTER) ==================== -->
+  <footer class="border-t border-hairline mt-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone font-light tracking-[0.04em]">
+      <div id="footer-copy">© 2027 Samet Aygün</div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="setLanguage('tr')" id="footer-lang-tr" class="hover:text-ink transition-colors">Türkçe</button>
+        <span class="text-hairline">/</span>
+        <button type="button" onclick="setLanguage('en')" id="footer-lang-en" class="hover:text-ink transition-colors">English</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TAM EKRAN GALERİ LIGHTBOX ==================== -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden bg-gallery/98 backdrop-blur-sm flex-col justify-between p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Eser Detay Görünümü"
+  >
+    <!-- Üst Çubuk: Sayaç ve Kapat -->
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between text-xs tracking-[0.16em] text-stone">
+      <span id="lb-counter">01 / 06</span>
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="p-2 -mr-2 text-ink hover:opacity-60 transition-opacity flex items-center gap-2 uppercase tracking-[0.14em]"
+      >
+        <span id="lb-close-label" class="hidden sm:inline text-[11px]">Kapat</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Orta Alan: Görsel ve Oklar -->
+    <div class="relative flex-1 flex items-center justify-center my-4 max-w-6xl w-full mx-auto min-h-0">
+      <button
+        type="button"
+        onclick="stepLightbox(-1)"
+        class="absolute left-0 sm:left-2 z-10 p-3 text-ink/70 hover:text-ink transition-colors bg-gallery/70 rounded-full"
+        aria-label="Önceki Eser"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div id="lb-image-wrap" class="max-h-[68vh] max-w-[86%] sm:max-w-[80%] flex items-center justify-center">
+        <img id="lb-img" src="" alt="" class="max-h-[68vh] max-w-full object-contain border border-hairline/70" />
+      </div>
+
+      <button
+        type="button"
+        onclick="stepLightbox(1)"
+        class="absolute right-0 sm:right-2 z-10 p-3 text-ink/70 hover:text-ink transition-colors bg-gallery/70 rounded-full"
+        aria-label="Sonraki Eser"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Alt Künye Bilgisi -->
+    <div class="max-w-3xl w-full mx-auto text-center pt-4 border-t border-hairline">
+      <div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+        <h3 id="lb-title" class="font-serif text-xl sm:text-2xl font-normal text-ink"></h3>
+        <span id="lb-year" class="text-xs tracking-[0.12em] text-stone"></span>
+      </div>
+      <p id="lb-meta" class="mt-1.5 text-xs sm:text-[13px] font-light text-stone leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- ==================== BİLDİRİM (TOAST) ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-ink text-gallery text-xs tracking-[0.06em] rounded-sm opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <script>
+    /* =========================================================================
+       1. MÜZE ESTETİĞİNDE YER TUTUCU GÖRSEL ÜRETİCİ (SVG DATA URI)
+       -------------------------------------------------------------------------
+       Gerçek eser fotoğraflarınız hazır olduğunda SITE_ICERIK içindeki
+       `image: svgData(...)` satırlarını örneğin `image: 'images/butunde-bir-olmak/01.webp'`
+       şeklinde değiştirmeniz yeterlidir.
+       ========================================================================= */
+    function svgData(svgString) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString.trim());
+    }
+
+    // Geniş galeri yerleştirme (Installation View) görseli
+    function createInstallationSVG(variant) {
+      const isSeries1 = variant === 'series1' || variant === 'hero';
+      const wallGrad = isSeries1 ? '#F5F3EE' : '#F2F0EB';
+      const floorGrad = isSeries1 ? '#E9E5DD' : '#E5E1D8';
+
+      if (variant === 'hero') {
+        return svgData(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F7F5F0"/>
+                <stop offset="100%" stop-color="#ECE9E1"/>
+              </linearGradient>
+              <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E4E0D7"/>
+                <stop offset="100%" stop-color="#D9D4C9"/>
+              </linearGradient>
+              <radialGradient id="light" cx="28%" cy="18%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="clay1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DFD9CE"/>
+                <stop offset="55%" stop-color="#C8C0B2"/>
+                <stop offset="100%" stop-color="#9E9587"/>
+              </linearGradient>
+              <linearGradient id="clay2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EFECE6"/>
+                <stop offset="60%" stop-color="#DCD7CD"/>
+                <stop offset="100%" stop-color="#B7B0A4"/>
+              </linearGradient>
+              <linearGradient id="clayDark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6B655D"/>
+                <stop offset="60%" stop-color="#4A453F"/>
+                <stop offset="100%" stop-color="#312E2A"/>
+              </linearGradient>
+            </defs>
+            <rect width="1600" height="630" fill="url(#wall)"/>
+            <rect y="630" width="1600" height="270" fill="url(#floor)"/>
+            <rect width="1600" height="900" fill="url(#light)"/>
+            <line x1="0" y1="630" x2="1600" y2="630" stroke="#D5D0C6" stroke-width="1.5"/>
+
+            <!-- Uzun Galeri Kaidesi (Plinth) -->
+            <polygon points="240,680 1360,680 1390,715 210,715" fill="#F8F7F4" stroke="#DDD8CE" stroke-width="1"/>
+            <rect x="210" y="715" width="1180" height="125" fill="#F0EDE6" stroke="#DDD8CE" stroke-width="1"/>
+            <polygon points="210,840 1390,840 1445,868 255,868" fill="#000000" opacity="0.06"/>
+
+            <!-- Modüler Seramik Yerleştirme Grubu -->
+            <!-- Sol Form -->
+            <ellipse cx="445" cy="698" rx="76" ry="12" fill="#000" opacity="0.09"/>
+            <path d="M388,696 C382,615 398,530 422,492 C436,470 458,470 472,492 C496,530 510,615 502,696 Z" fill="url(#clay1)"/>
+            <ellipse cx="445" cy="492" rx="26" ry="7" fill="#B5ACA0"/>
+
+            <!-- Orta-Sol Modüler Blok -->
+            <ellipse cx="645" cy="698" rx="88" ry="13" fill="#000" opacity="0.1"/>
+            <path d="M578,696 L592,438 C595,418 695,418 698,438 L712,696 Z" fill="url(#clay2)"/>
+            <path d="M598,558 Q645,570 692,558" fill="none" stroke="#C5BEB2" stroke-width="1.5"/>
+            <ellipse cx="645" cy="436" rx="52" ry="11" fill="#E6E2DA"/>
+
+            <!-- Merkez Odak: Koyu Demir Oksitli Form -->
+            <ellipse cx="835" cy="698" rx="72" ry="12" fill="#000" opacity="0.13"/>
+            <path d="M780,696 C774,600 788,480 812,388 C822,368 848,368 858,388 C882,480 896,600 890,696 Z" fill="url(#clayDark)"/>
+            <ellipse cx="835" cy="388" rx="23" ry="6" fill="#2A2724"/>
+
+            <!-- Orta-Sağ Form -->
+            <ellipse cx="1015" cy="698" rx="82" ry="12" fill="#000" opacity="0.09"/>
+            <path d="M950,696 C944,620 960,550 982,505 C1000,478 1032,478 1048,505 C1072,550 1084,620 1078,696 Z" fill="url(#clay2)"/>
+
+            <!-- Sağ Alçak Modüler Parça -->
+            <ellipse cx="1185" cy="698" rx="68" ry="10" fill="#000" opacity="0.08"/>
+            <path d="M1132,696 C1130,645 1140,595 1160,565 L1210,565 C1230,595 1240,645 1238,696 Z" fill="url(#clay1)"/>
+            <ellipse cx="1185" cy="565" rx="25" ry="6" fill="#C4BCB0"/>
+          </svg>
+        `);
+      }
+
+      if (variant === 'series1') {
+        return svgData(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820">
+            <defs>
+              <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${wallGrad}"/>
+                <stop offset="100%" stop-color="#EAE6DE"/>
+              </linearGradient>
+              <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EFECE6"/>
+                <stop offset="100%" stop-color="#B9B2A5"/>
+              </linearGradient>
+              <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D7D0C4"/>
+                <stop offset="100%" stop-color="#8F877B"/>
+              </linearGradient>
+            </defs>
+            <rect width="1600" height="580" fill="url(#w1)"/>
+            <rect y="580" width="1600" height="240" fill="${floorGrad}"/>
+            <line x1="0" y1="580" x2="1600" y2="580" stroke="#D7D2C8" stroke-width="1.2"/>
+
+            <!-- Üçlü Galeri Kaidesi -->
+            <rect x="240" y="595" width="320" height="175" fill="#F6F4EF" stroke="#DCD7CD"/>
+            <rect x="640" y="555" width="320" height="215" fill="#F6F4EF" stroke="#DCD7CD"/>
+            <rect x="1040" y="595" width="320" height="175" fill="#F6F4EF" stroke="#DCD7CD"/>
+
+            <!-- Sol Küme -->
+            <ellipse cx="400" cy="595" rx="85" ry="10" fill="#000" opacity="0.08"/>
+            <path d="M342,595 C338,520 356,435 380,410 L420,410 C444,435 462,520 458,595 Z" fill="url(#p1)"/>
+            <path d="M362,488 Q400,498 438,488" fill="none" stroke="#B6AFA2" stroke-width="1.2"/>
+
+            <!-- Merkez Küme (Birleşik Modüller) -->
+            <ellipse cx="800" cy="555" rx="95" ry="12" fill="#000" opacity="0.1"/>
+            <path d="M726,555 C722,475 740,360 768,315 L796,315 L796,555 Z" fill="url(#p2)"/>
+            <path d="M804,555 L804,340 L836,340 C862,380 878,475 874,555 Z" fill="url(#p1)"/>
+
+            <!-- Sağ Küme -->
+            <ellipse cx="1200" cy="595" rx="80" ry="10" fill="#000" opacity="0.08"/>
+            <path d="M1146,595 C1140,515 1160,445 1185,422 L1215,422 C1240,445 1260,515 1254,595 Z" fill="url(#p2)"/>
+          </svg>
+        `);
+      }
+
+      // Series 2: Bütünün Bir Parçası - Duvar + Kaide Modüler Dizilim
+      return svgData(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820">
+          <defs>
+            <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F6F4EF"/>
+              <stop offset="100%" stop-color="#E9E5DC"/>
+            </linearGradient>
+            <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F2EFE9"/>
+              <stop offset="100%" stop-color="#C2BBB0"/>
+            </linearGradient>
+            <linearGradient id="m2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#767067"/>
+              <stop offset="100%" stop-color="#3E3A35"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="590" fill="url(#w2)"/>
+          <rect y="590" width="1600" height="230" fill="#E3DFD6"/>
+          <line x1="0" y1="590" x2="1600" y2="590" stroke="#D4CFC4" stroke-width="1.2"/>
+
+          <!-- Duvar Üzeri Modüler Seramik Izgara (9 Parça) -->
+          <g fill="url(#m1)" stroke="#CBC4B8" stroke-width="1">
+            <rect x="440" y="135" width="165" height="115" rx="2"/>
+            <rect x="635" y="135" width="165" height="115" rx="2"/>
+            <rect x="830" y="135" width="165" height="115" rx="2"/>
+            <rect x="1025" y="135" width="135" height="115" rx="2"/>
+
+            <rect x="440" y="275" width="165" height="115" rx="2"/>
+            <rect x="635" y="275" width="165" height="115" rx="2" fill="url(#m2)"/>
+            <rect x="830" y="275" width="165" height="115" rx="2"/>
+            <rect x="1025" y="275" width="135" height="115" rx="2"/>
+          </g>
+
+          <!-- Alçak Galeri Platformu -->
+          <rect x="380" y="560" width="840" height="165" fill="#F7F5F0" stroke="#DCD7CD"/>
+          <ellipse cx="620" cy="560" rx="70" ry="9" fill="#000" opacity="0.09"/>
+          <ellipse cx="800" cy="560" rx="70" ry="9" fill="#000" opacity="0.09"/>
+          <ellipse cx="980" cy="560" rx="70" ry="9" fill="#000" opacity="0.09"/>
+
+          <path d="M570,560 L580,455 L660,455 L670,560 Z" fill="url(#m1)"/>
+          <path d="M750,560 L762,435 L838,435 L850,560 Z" fill="url(#m2)"/>
+          <path d="M930,560 L940,455 L1020,455 L1030,560 Z" fill="url(#m1)"/>
+        </svg>
+      `);
+    }
+
+    // Tekil seramik eser veya yakın doku/sır detayı SVG üreticisi
+    function createArtworkSVG(type, palette) {
+      const bgTop = palette.bgTop || '#F4F2ED';
+      const bgBot = palette.bgBot || '#E7E3DA';
+      const c1 = palette.c1 || '#E5E0D6';
+      const c2 = palette.c2 || '#B7B0A3';
+      const c3 = palette.c3 || '#8A8377';
+
+      if (type === 'detail') {
+        return svgData(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+            <defs>
+              <linearGradient id="dgrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="52%" stop-color="${c2}"/>
+                <stop offset="100%" stop-color="${c3}"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="1000" fill="url(#dgrad)"/>
+            <!-- Sır akışı ve pişirim yüzeyi çizgileri -->
+            <path d="M0,260 Q260,210 520,280 T1000,240" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+            <path d="M0,480 Q320,530 610,460 T1000,510" fill="none" stroke="#191918" stroke-opacity="0.12" stroke-width="2"/>
+            <path d="M0,710 Q280,660 560,730 T1000,690" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5"/>
+            <line x1="498" y1="0" x2="498" y2="1000" stroke="#191918" stroke-opacity="0.18" stroke-width="2"/>
+            <circle cx="320" cy="360" r="3" fill="#191918" opacity="0.22"/>
+            <circle cx="680" cy="590" r="4" fill="#191918" opacity="0.18"/>
+            <circle cx="410" cy="640" r="2.5" fill="#191918" opacity="0.2"/>
+            <circle cx="740" cy="310" r="3" fill="#FFFFFF" opacity="0.35"/>
+          </svg>
+        `);
+      }
+
+      if (type === 'split') {
+        return svgData(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${bgTop}"/>
+                <stop offset="100%" stop-color="${bgBot}"/>
+              </linearGradient>
+              <linearGradient id="bodyL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="100%" stop-color="${c2}"/>
+              </linearGradient>
+              <linearGradient id="bodyR" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c2}"/>
+                <stop offset="100%" stop-color="${c3}"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="1000" fill="url(#bg)"/>
+            <line x1="0" y1="790" x2="1000" y2="790" stroke="#D5D0C6" stroke-width="1"/>
+            <ellipse cx="500" cy="802" rx="195" ry="20" fill="#000" opacity="0.09"/>
+            <!-- İki parçalı bütünleşik form -->
+            <path d="M350,795 C338,610 365,375 415,245 L488,245 L488,795 Z" fill="url(#bodyL)"/>
+            <path d="M512,795 L512,265 L585,265 C635,385 660,610 650,795 Z" fill="url(#bodyR)"/>
+          </svg>
+        `);
+      }
+
+      if (type === 'modular') {
+        return svgData(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+            <defs>
+              <linearGradient id="bgM" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${bgTop}"/>
+                <stop offset="100%" stop-color="${bgBot}"/>
+              </linearGradient>
+              <linearGradient id="modG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="65%" stop-color="${c2}"/>
+                <stop offset="100%" stop-color="${c3}"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="1000" fill="url(#bgM)"/>
+            <line x1="0" y1="790" x2="1000" y2="790" stroke="#D5D0C6" stroke-width="1"/>
+            <ellipse cx="500" cy="802" rx="220" ry="18" fill="#000" opacity="0.09"/>
+            <!-- Üst üste geçmeli kalıp döküm modüller -->
+            <rect x="330" y="610" width="340" height="185" rx="4" fill="url(#modG)"/>
+            <rect x="360" y="425" width="280" height="178" rx="4" fill="url(#modG)"/>
+            <rect x="395" y="265" width="210" height="152" rx="4" fill="url(#modG)"/>
+            <line x1="360" y1="603" x2="640" y2="603" stroke="#191918" stroke-opacity="0.16" stroke-width="1.5"/>
+            <line x1="395" y1="417" x2="605" y2="417" stroke="#191918" stroke-opacity="0.16" stroke-width="1.5"/>
+          </svg>
+        `);
+      }
+
+      // Varsayılan: Heykelsi tekil seramik form
+      return svgData(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+          <defs>
+            <linearGradient id="bgV" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${bgTop}"/>
+              <stop offset="100%" stop-color="${bgBot}"/>
+            </linearGradient>
+            <linearGradient id="formV" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="55%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </linearGradient>
+          </defs>
+          <rect width="1000" height="1000" fill="url(#bgV)"/>
+          <line x1="0" y1="790" x2="1000" y2="790" stroke="#D5D0C6" stroke-width="1"/>
+          <ellipse cx="500" cy="804" rx="175" ry="18" fill="#000" opacity="0.1"/>
+          <path d="M380,795 C355,650 350,470 405,305 C425,245 462,228 500,228 C538,228 575,245 595,305 C650,470 645,650 620,795 Z" fill="url(#formV)"/>
+          <ellipse cx="500" cy="232" rx="52" ry="11" fill="${c3}" opacity="0.55"/>
+        </svg>
+      `);
+    }
+
+    // Atölye / Alçı Kalıp Rafı Görseli (Hakkında Sayfası)
+    function createStudioSVG() {
+      return svgData(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120">
+          <defs>
+            <linearGradient id="stWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F6F4EF"/>
+              <stop offset="100%" stop-color="#E8E4DB"/>
+            </linearGradient>
+            <linearGradient id="plaster" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FAF9F6"/>
+              <stop offset="100%" stop-color="#DCD8CE"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="1120" fill="url(#stWall)"/>
+
+          <!-- Pencere ışığı gölgesi -->
+          <polygon points="0,0 520,0 900,520 900,1120 0,1120" fill="#FFFFFF" opacity="0.22"/>
+
+          <!-- Üst Raf: Alçı Kalıplar -->
+          <rect x="90" y="340" width="720" height="16" fill="#D4CEC3"/>
+          <rect x="150" y="185" width="145" height="155" fill="url(#plaster)" stroke="#CFCAC0"/>
+          <line x1="222" y1="185" x2="222" y2="340" stroke="#BDB7AC" stroke-width="1.5"/>
+          <rect x="330" y="210" width="175" height="130" fill="url(#plaster)" stroke="#CFCAC0"/>
+          <path d="M565,340 C560,275 578,225 605,210 L645,210 C672,225 690,275 685,340 Z" fill="#C6BEB0"/>
+
+          <!-- Orta Raf: Sır Denemeleri ve Ham Dökümler -->
+          <rect x="90" y="640" width="720" height="16" fill="#D4CEC3"/>
+          <path d="M165,640 L175,495 L255,495 L265,640 Z" fill="#5A544D"/>
+          <path d="M315,640 C310,565 326,480 365,455 C404,480 420,565 415,640 Z" fill="#DED8CD"/>
+          <rect x="475" y="540" width="90" height="100" fill="#9E9689"/>
+          <rect x="585" y="520" width="110" height="120" fill="url(#plaster)" stroke="#CFCAC0"/>
+
+          <!-- Alt Tezgâh -->
+          <rect x="90" y="930" width="720" height="20" fill="#CFC9BD"/>
+          <rect x="190" y="790" width="210" height="140" fill="url(#plaster)" stroke="#CFCAC0"/>
+          <path d="M490,930 C482,845 505,765 550,745 C595,765 618,845 610,930 Z" fill="#B5ADA0"/>
+        </svg>
+      `);
+    }
+
+    /* =========================================================================
+       2. TEK MERKEZLİ İÇERİK DOSYASI (SITE_ICERIK)
+       -------------------------------------------------------------------------
+       Yeni eser, sergi veya metin eklemek için yalnızca bu nesneyi düzenleyin.
+       Tasarım ve dil geçişleri tüm değişiklikleri otomatik olarak yansıtır.
+       ========================================================================= */
+    const SITE_ICERIK = {
+      sanatci: {
+        ad: 'Samet Aygün',
+        altBaslik: {
+          tr: 'Seramik Sanatçısı · Bodrum, Türkiye',
+          en: 'Ceramic Artist · Bodrum, Turkey',
+        },
+        email: 'sametaygun@mu.edu.tr',
+        konum: {
+          tr: 'Ortakent, Bodrum / Muğla, Türkiye',
+          en: 'Ortakent, Bodrum / Muğla, Turkey',
+        },
+        instagram: {
+          etiket: '@sametaygun.ceramics',
+          url: 'https://instagram.com/',
+        },
+      },
+
+      // Menü ve arayüz etiketleri
+      ui: {
+        nav: {
+          home: { tr: 'Ana Sayfa', en: 'Home' },
+          works: { tr: 'Eserler', en: 'Works' },
+          about: { tr: 'Hakkında', en: 'About' },
+          cv: { tr: 'CV', en: 'CV' },
+          contact: { tr: 'İletişim', en: 'Contact' },
+        },
+        anaSayfa: {
+          heroAltYazi: {
+            tr: 'Bütünde Bir Olmak, yerleştirme görünümü, 2025 · Porselen ve taş çamuru',
+            en: 'Being One in the Whole, installation view, 2025 · Porcelain and stoneware',
+          },
+          serilerBaslik: {
+            tr: 'Seçilmiş Seriler',
+            en: 'Selected Series',
+          },
+          seriyiIncele: {
+            tr: 'Seriyi İncele',
+            en: 'View Series',
+          },
+        },
+        eserler: {
+          kapat: { tr: 'Kapat', en: 'Close' },
+        },
+        hakkinda: {
+          beyanBaslik: { tr: 'Sanatçı Beyanı', en: 'Artist Statement' },
+          biyografiBaslik: { tr: 'Biyografi', en: 'Biography' },
+          atolyeAltYazi: {
+            tr: 'Atölyeden görünüm: Alçı kalıp sistemleri ve pişirim denemeleri, Bodrum',
+            en: 'Studio view: Plaster mold systems and firing tests, Bodrum',
+          },
+        },
+        cv: {
+          baslik: { tr: 'Özgeçmiş', en: 'Curriculum Vitae' },
+          pdfButon: { tr: 'PDF CV İndir (TR)', en: 'Download CV (PDF)' },
+          pdfNot: {
+            tr: 'Yazdırma penceresinde "PDF olarak kaydet" seçeneğini kullanabilirsiniz.',
+            en: 'Select "Save as PDF" in the print dialog for a clean gallery handout.',
+          },
+        },
+        iletisim: {
+          baslik: { tr: 'İletişim', en: 'Contact' },
+          girisMetni: {
+            tr: 'Kişisel ve karma sergi projeleri, küratöryel iş birlikleri ve atölye ziyaretleri için doğrudan e-posta yoluyla veya aşağıdaki form üzerinden iletişime geçebilirsiniz.',
+            en: 'For solo and group exhibition projects, curatorial collaborations, and studio visits, please get in touch directly via email or the inquiry form below.',
+          },
+          epostaEtiket: { tr: 'E-posta', en: 'Email' },
+          kopyala: { tr: 'Kopyala', en: 'Copy' },
+          kopyalandi: { tr: 'E-posta adresi kopyalandı', en: 'Email address copied' },
+          atolyeEtiket: { tr: 'Atölye', en: 'Studio' },
+          sosyalEtiket: { tr: 'Instagram', en: 'Instagram' },
+          form: {
+            ad: { tr: 'Ad Soyad / Kurum', en: 'Name / Institution' },
+            eposta: { tr: 'E-posta Adresi', en: 'Email Address' },
+            konu: { tr: 'Konu (Sergi, Küratöryel Görüşme, Atölye Ziyareti)', en: 'Subject (Exhibition, Curatorial Inquiry, Studio Visit)' },
+            mesaj: { tr: 'Mesajınız', en: 'Message' },
+            gonder: { tr: 'Mesaj Gönder', en: 'Send Inquiry' },
+            basariBaslik: { tr: 'Mesajınız alındı', en: 'Inquiry received' },
+            basariMetin: {
+              tr: 'Teşekkür ederim. Bu prototip önizlemesinde form demo modunda çalışmaktadır; yayına alındığında mesajlar doğrudan sametaygun@mu.edu.tr adresine iletilecektir.',
+              en: 'Thank you. In this prototype preview, the form runs in demo mode; once live, inquiries will be delivered directly to sametaygun@mu.edu.tr.',
+            },
+            yeniMesaj: { tr: 'Yeni mesaj yaz', en: 'Send another message' },
+          },
+        },
+      },
+
+      // Ana sayfa vitrin görseli
+      heroGorsel: createInstallationSVG('hero'),
+      atolyeGorsel: createStudioSVG('studio'),
+
+      // ==================== ESER SERİLERİ ====================
+      seriler: [
+        {
+          id: 'butunde-bir-olmak',
+          baslik: {
+            tr: 'Bütünde Bir Olmak',
+            en: 'Being One in the Whole',
+          },
+          yilAraligi: '2024 – 2026',
+          kisaOzet: {
+            tr: 'Alçı kalıp disiplini ve tekil parçaların mekânsal bir bütünlüğe evrilmesi üzerine porselen ve taş çamuru yerleştirmeler.',
+            en: 'Porcelain and stoneware installations exploring plaster mold discipline and the convergence of singular forms into spatial unity.',
+          },
+          metin: {
+            tr: 'Bütünde Bir Olmak, tekil seramik birimlerin kendi sınırlarını koruyarak ortak bir mekânsal sessizlik içinde nasıl bir araya geldiğini araştırır. Alçı kalıp sistemlerinden döküm yoluyla üretilen formlar, tekrarın getirdiği endüstriyel düzeni el müdahalesi, yüzey gerilimi ve yüksek dereceli pişirim izleriyle kırar. Her parça kendi ağırlık merkezine sahip bağımsız bir kütle gibi dursa da, galeri mekânında yan yana geldiklerinde birbirini tamamlayan mimari bir ritim kurar. Seri, bireysel olan ile kolektif bütünlük arasındaki kırılgan dengeye ve malzemenin ateş karşısındaki dönüşüm hafızasına odaklanır.',
+            en: 'Being One in the Whole investigates how singular ceramic units preserve their individual boundaries while converging into a shared spatial quietude. Produced through slip-casting in multi-part plaster molds, each form disrupts the industrial regularity of repetition through subtle hand interventions, surface tension, and high-temperature firing traces. Although every vessel or volume holds its own center of gravity, their arrangement within the gallery constructs a cohesive architectural rhythm. The series reflects on the fragile equilibrium between individuality and collective wholeness, anchored in the material memory of clay transformed by fire.',
+          },
+          eserler: [
+            {
+              id: 'bbo-01',
+              genis: true, // Galeri yerleştirme görünümü (2 sütun kaplar)
+              baslik: { tr: 'Bütünde Bir Olmak — Sergi Yerleştirmesi', en: 'Being One in the Whole — Installation View' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Yerleştirme Görünümü', en: 'Installation View' },
+              malzeme: {
+                tr: 'Porselen, taş çamuru, mat kül sırlı yüzey, 1240°C elektrikli fırın pişirimi',
+                en: 'Porcelain, stoneware, matte ash-glazed surface, fired at 1240°C',
+              },
+              boyut: 'Değişken boyutlar / Variable dimensions',
+              image: createInstallationSVG('series1'),
+            },
+            {
+              id: 'bbo-02',
+              baslik: { tr: 'Eşik I', en: 'Threshold I' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Alçı kalıp döküm porselen, demir oksit yıkama, 1260°C',
+                en: 'Slip-cast porcelain, iron oxide wash, 1260°C',
+              },
+              boyut: '44 × 22 × 18 cm',
+              image: createArtworkSVG('split', { c1: '#ECE8E0', c2: '#C5BEB1', c3: '#8D8579' }),
+            },
+            {
+              id: 'bbo-03',
+              baslik: { tr: 'Sessiz Kütle II', en: 'Silent Mass II' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Şamotlu taş çamuru, indirgenmiş yüzey, 1240°C',
+                en: 'Grogged stoneware, reduced surface, 1240°C',
+              },
+              boyut: '52 × 26 × 24 cm',
+              image: createArtworkSVG('vessel', { c1: '#7A746B', c2: '#514C45', c3: '#322F2B' }),
+            },
+            {
+              id: 'bbo-04',
+              baslik: { tr: 'İkili Denge', en: 'Dual Equilibrium' },
+              yil: '2024',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Döküm taş çamuru, ham mat astar, 1220°C',
+                en: 'Slip-cast stoneware, raw matte engobe, 1220°C',
+              },
+              boyut: '38 × 30 × 16 cm',
+              image: createArtworkSVG('split', { c1: '#DFD9CE', c2: '#ABA396', c3: '#6E675D' }),
+            },
+            {
+              id: 'bbo-05',
+              baslik: { tr: 'İçbükey Form IV', en: 'Concave Form IV' },
+              yil: '2026',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Kemik beyazı porselen, sırsız zımparalanmış yüzey, 1260°C',
+                en: 'Bone-white porcelain, unglazed sanded surface, 1260°C',
+              },
+              boyut: '48 × 21 × 21 cm',
+              image: createArtworkSVG('vessel', { c1: '#F3F0EA', c2: '#D8D2C7', c3: '#AEA79A' }),
+            },
+            {
+              id: 'bbo-06',
+              baslik: { tr: 'Eşik I — Yüzey ve Sır Detayı', en: 'Threshold I — Surface & Glaze Detail' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Yakın Detay', en: 'Close-up Detail' },
+              malzeme: {
+                tr: 'Mat kül sırlı porselen yüzey ve kalıp birleşim izi',
+                en: 'Matte ash-glazed porcelain surface and mold seam detail',
+              },
+              boyut: 'Detay görünümü / Detail view',
+              image: createArtworkSVG('detail', { c1: '#E5DFD4', c2: '#B8B0A2', c3: '#7F786C' }),
+            },
+          ],
+        },
+        {
+          id: 'butunun-bir-parcasi',
+          baslik: {
+            tr: 'Bütünün Bir Parçası',
+            en: 'Part of the Whole',
+          },
+          yilAraligi: '2023 – 2026',
+          kisaOzet: {
+            tr: 'Modüler tekrar, eksiltme ve eklem yerleri aracılığıyla parça-bütün gerilimini sorgulayan seramik kompozisyonlar.',
+            en: 'Ceramic compositions questioning part-whole tension through modular repetition, subtraction, and structural seams.',
+          },
+          metin: {
+            tr: 'Bütünün Bir Parçası, tek bir kalıp matrisinden türeyen modüler birimlerin yer değiştirme, eksiltme ve yeniden dizilim yoluyla ürettiği anlam kaymalarına odaklanır. Döküm sürecinin bıraktığı ince birleşim izleri gizlenmek yerine görünür kılınarak her parçanın daha büyük bir yapının parçası olduğu vurgulanır. Duvar ve kaide arasında kurulan bu geometrik diyalogda, ham porselen ile koyu oksitli taş çamuru arasındaki tonal kontrast mekânı ölçen sessiz bir ızgaraya dönüşür. Seri, parçanın kendi başına taşıdığı tamamlanmamışlık hissini estetik bir gerilim alanına çevirir.',
+            en: 'Part of the Whole examines the shifts in meaning generated when modular ceramic units derived from a single mold matrix are displaced, subtracted, and reassembled. Rather than concealing the fine seam lines left by slip-casting, the works leave them visible as quiet evidence of a larger structural system. Moving between wall-mounted grids and low gallery plinths, the tonal contrast between raw porcelain and iron-rich stoneware establishes a measured spatial cadence. The series transforms the inherent incompleteness of the fragment into a site of sculptural tension.',
+          },
+          eserler: [
+            {
+              id: 'bbp-01',
+              genis: true,
+              baslik: { tr: 'Bütünün Bir Parçası — Duvar ve Kaide Yerleştirmesi', en: 'Part of the Whole — Wall & Plinth Installation' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Yerleştirme Görünümü', en: 'Installation View' },
+              malzeme: {
+                tr: 'Modüler döküm porselen ve demir oksitli taş çamuru, 1240°C',
+                en: 'Modular slip-cast porcelain and iron-oxide stoneware, 1240°C',
+              },
+              boyut: '180 × 240 × 45 cm (Yerleştirme / Installation)',
+              image: createInstallationSVG('series2'),
+            },
+            {
+              id: 'bbp-02',
+              baslik: { tr: 'Modül III (Üçlü İstif)', en: 'Module III (Triple Stack)' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Alçı kalıp döküm taş çamuru, alternatif pişirim denemesi',
+                en: 'Slip-cast stoneware, alternative firing study',
+              },
+              boyut: '46 × 28 × 19 cm',
+              image: createArtworkSVG('modular', { c1: '#EAE5DC', c2: '#C2BAB0', c3: '#8B8378' }),
+            },
+            {
+              id: 'bbp-03',
+              baslik: { tr: 'Kesit VII', en: 'Section VII' },
+              yil: '2024',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Siyah taş çamuru, kuru mat sır, 1220°C',
+                en: 'Black stoneware, dry matte glaze, 1220°C',
+              },
+              boyut: '34 × 24 × 15 cm',
+              image: createArtworkSVG('modular', { c1: '#6D675F', c2: '#4B4640', c3: '#2E2B28' }),
+            },
+            {
+              id: 'bbp-04',
+              baslik: { tr: 'Aralık II', en: 'Interval II' },
+              yil: '2024',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Porselen, kısmi şeffaf sır, 1260°C',
+                en: 'Porcelain, partial clear glaze, 1260°C',
+              },
+              boyut: '41 × 19 × 19 cm',
+              image: createArtworkSVG('vessel', { c1: '#F1EEE8', c2: '#D4CEC3', c3: '#A59E92' }),
+            },
+            {
+              id: 'bbp-05',
+              baslik: { tr: 'Birim IX', en: 'Unit IX' },
+              yil: '2023',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
+              malzeme: {
+                tr: 'Taş çamuru, ham oksitli yüzey, 1240°C',
+                en: 'Stoneware, raw oxide surface, 1240°C',
+              },
+              boyut: '36 × 26 × 17 cm',
+              image: createArtworkSVG('split', { c1: '#D6CFC2', c2: '#9E9689', c3: '#686259' }),
+            },
+            {
+              id: 'bbp-06',
+              baslik: { tr: 'Modül III — Eklem ve Doku Detayı', en: 'Module III — Joint & Texture Detail' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Yakın Detay', en: 'Close-up Detail' },
+              malzeme: {
+                tr: 'Döküm birleşim hattı ve indirgenmiş taş çamuru dokusu',
+                en: 'Slip-cast seam line and reduced stoneware texture',
+              },
+              boyut: 'Detay görünümü / Detail view',
+              image: createArtworkSVG('detail', { c1: '#7E786F', c2: '#555049', c3: '#34312D' }),
+            },
+          ],
+        },
+      ],
+
+      // ==================== HAKKINDA (BEYAN & BİYOGRAFİ) ====================
+      hakkinda: {
+        beyan: {
+          tr: [
+            'Pratiğim, seramik malzemenin hem mimari disiplinini hem de ateş karşısındaki öngörülemez dönüşümünü bir arada araştırır. Alçı kalıp sistemleri ve döküm tekniklerini yalnızca bir çoğaltma yöntemi olarak değil; modülerlik, tekrar ve parça-bütün ilişkisini sorgulayan kavramsal bir üretim aracı olarak ele alıyorum.',
+            'Sadeleştirilmiş geometrik formlar, ham yüzeyler ve alternatif pişirim araştırmaları aracılığıyla izleyiciyi hızdan arınmış, sessiz bir mekânsal deneyime davet ediyorum. Her eser, tekil varlığını korurken daha geniş bir yerleştirmenin parçası olabilme potansiyelini içinde taşır.',
+          ],
+          en: [
+            'My practice explores the intersection between the architectural discipline of ceramics and its unpredictable transformation through fire. I approach plaster mold systems and slip-casting not merely as methods of reproduction, but as conceptual instruments for investigating modularity, repetition, and part-whole relationships.',
+            'Through pared-back geometric volumes, raw tactile surfaces, and alternative firing research, I invite the viewer into a quiet, unhurried spatial encounter. Each ceramic form retains its singular presence while carrying the latent potential to become part of a broader installation.',
+          ],
+        },
+        biyografi: {
+          tr: [
+            'Samet Aygün, üretimlerini ve akademik çalışmalarını Bodrum’da sürdüren çağdaş seramik sanatçısıdır. 2025 yılında Mimar Sinan Güzel Sanatlar Üniversitesi’nde Sanatta Yeterlik derecesini tamamlamıştır.',
+            'Hâlen Muğla Sıtkı Koçman Üniversitesi Bodrum Güzel Sanatlar Fakültesi Seramik Bölümü’nde akademik görevini sürdürmektedir. Sanatsal araştırmaları; çok parçalı alçı kalıp tasarımı, modüler seramik yerleştirmeler, porselen-taş çamuru etkileşimi ve alternatif pişirim yöntemleri etrafında yoğunlaşmaktadır. Eserleri ulusal ve uluslararası sergi ve sempozyumlarda yer almaktadır.',
+          ],
+          en: [
+            'Samet Aygün is a contemporary ceramic artist living and working in Bodrum, Turkey. He received his Proficiency in Art (DFA equivalent) degree from Mimar Sinan Fine Arts University in 2025.',
+            'He currently serves as a faculty member in the Department of Ceramics at Muğla Sıtkı Koçman University, Bodrum Faculty of Fine Arts. His studio research centers on multi-part plaster mold systems, slip-cast modular installations, porcelain and stoneware materiality, and alternative firing techniques. His works have been exhibited in national and international exhibitions and ceramic symposiums.',
+          ],
+        },
+      },
+
+      // ==================== CV (KÜRATÖR FORMATI) ====================
+      cv: [
+        {
+          baslik: { tr: 'Eğitim', en: 'Education' },
+          maddeler: [
+            {
+              yil: '2025',
+              metin: {
+                tr: 'Sanatta Yeterlik, Seramik Bölümü, Mimar Sinan Güzel Sanatlar Üniversitesi, İstanbul',
+                en: 'Proficiency in Art (DFA), Department of Ceramics, Mimar Sinan Fine Arts University, Istanbul',
+              },
+            },
+            {
+              yil: '2019',
+              metin: {
+                tr: 'Yüksek Lisans, Seramik Anasanat Dalı, Muğla Sıtkı Koçman Üniversitesi, Muğla',
+                en: 'MA in Ceramics, Muğla Sıtkı Koçman University, Muğla',
+              },
+            },
+            {
+              yil: '2016',
+              metin: {
+                tr: 'Lisans, Seramik Bölümü, Güzel Sanatlar Fakültesi',
+                en: 'BFA in Ceramics, Faculty of Fine Arts',
+              },
+            },
+          ],
+        },
+        {
+          baslik: { tr: 'Akademik Görev', en: 'Academic Appointment' },
+          maddeler: [
+            {
+              yil: 'Devam',
+              metin: {
+                tr: 'Öğretim Elemanı, Seramik Bölümü, Bodrum Güzel Sanatlar Fakültesi, Muğla Sıtkı Koçman Üniversitesi, Bodrum',
+                en: 'Faculty Member, Department of Ceramics, Bodrum Faculty of Fine Arts, Muğla Sıtkı Koçman University, Bodrum',
+              },
+            },
+          ],
+        },
+        {
+          baslik: { tr: 'Kişisel Sergiler', en: 'Solo Exhibitions' },
+          maddeler: [
+            {
+              yil: '2027',
+              metin: {
+                tr: 'Yeni Kişisel Sergi Projesi (Hazırlık Aşamasında)',
+                en: 'Upcoming Solo Exhibition Project (In Preparation)',
+              },
+            },
+            {
+              yil: '2025',
+              metin: {
+                tr: 'Bütünde Bir Olmak, Bodrum, Muğla',
+                en: 'Being One in the Whole, Bodrum, Muğla',
+              },
+            },
+          ],
+        },
+        {
+          baslik: { tr: 'Seçilmiş Karma Sergiler ve Sempozyumlar', en: 'Selected Group Exhibitions & Symposiums' },
+          maddeler: [
+            {
+              yil: '2026',
+              metin: {
+                tr: 'Uluslararası Muğla Seramik Sempozyumu, Davetli Sanatçı & Sergi, Muğla',
+                en: 'International Muğla Ceramic Symposium, Invited Artist & Exhibition, Muğla',
+              },
+            },
+            {
+              yil: '2025',
+              metin: {
+                tr: 'Çanakkale Seramik Sempozyumu ve Karma Sergisi, Çanakkale',
+                en: 'Çanakkale Ceramic Symposium & Group Exhibition, Çanakkale',
+              },
+            },
+            {
+              yil: '2024',
+              metin: {
+                tr: 'Çağdaş Seramik Seçkisi, Bodrum Güzel Sanatlar Fakültesi Galerisi, Bodrum',
+                en: 'Contemporary Ceramics Selection, Bodrum Faculty of Fine Arts Gallery, Bodrum',
+              },
+            },
+            {
+              yil: '2023',
+              metin: {
+                tr: 'Form ve Yüzey: Uluslararası Seramik Sergisi, İstanbul',
+                en: 'Form & Surface: International Ceramics Exhibition, Istanbul',
+              },
+            },
+          ],
+        },
+      ],
+    };
+
+    /* =========================================================================
+       3. UYGULAMA DURUMU (STATE) VE YÖNLENDİRME
+       ========================================================================= */
+    const state = {
+      lang: 'tr',
+      view: 'home', // 'home' | 'works' | 'about' | 'cv' | 'contact'
+      activeSeriesId: SITE_ICERIK.seriler[0].id,
+      lightboxOpen: false,
+      lightboxIndex: 0,
+      formSubmitted: false,
+    };
+
+    // Dil değiştir
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      renderAll();
+      if (state.lightboxOpen) {
+        updateLightboxContent();
+      }
+    }
+
+    // Sayfa değiştir
+    function navigateTo(view, seriesId) {
+      state.view = view;
+      if (seriesId) {
+        state.activeSeriesId = seriesId;
+      }
+      toggleMobileMenu(false);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Eserler içinde seri değiştir
+    function selectSeries(seriesId) {
+      state.activeSeriesId = seriesId;
+      renderMain();
+    }
+
+    // Mobil menü aç/kapat
+    function toggleMobileMenu(open) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        if (!state.lightboxOpen) {
+          document.body.style.overflow = '';
+        }
+      }
+    }
+
+    /* =========================================================================
+       4. EKRAN OLUŞTURMA FONKSİYONLARI (RENDER)
+       ========================================================================= */
+    function renderHeaderAndFooter() {
+      const l = state.lang;
+      const navItems = ['home', 'works', 'about', 'cv', 'contact'];
+
+      // Masaüstü menü
+      const desktopNav = document.getElementById('desktop-nav');
+      desktopNav.innerHTML = navItems
+        .map((key) => {
+          const active = state.view === key;
+          return `
+            <button
+              type="button"
+              onclick="navigateTo('${key}')"
+              class="pb-0.5 transition-colors ${
+                active
+                  ? 'text-ink border-b border-ink font-normal'
+                  : 'text-stone hover:text-ink border-b border-transparent'
+              }"
+            >
+              ${SITE_ICERIK.ui.nav[key][l]}
+            </button>
+          `;
+        })
+        .join('');
+
+      // Mobil menü
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileNav.innerHTML = navItems
+        .map((key) => {
+          const active = state.view === key;
+          return `
+            <button
+              type="button"
+              onclick="navigateTo('${key}')"
+              class="text-left py-1 transition-colors ${
+                active ? 'text-ink font-normal' : 'text-stone hover:text-ink'
+              }"
+            >
+              ${SITE_ICERIK.ui.nav[key][l]}
+            </button>
+          `;
+        })
+        .join('');
+
+      // Dil butonları aktif durumu
+      const activeCls = 'text-ink font-medium';
+      const inactiveCls = 'text-stone/70 hover:text-ink font-light';
+
+      document.getElementById('lang-btn-tr').className = `transition-colors py-1 px-0.5 ${l === 'tr' ? activeCls : inactiveCls}`;
+      document.getElementById('lang-btn-en').className = `transition-colors py-1 px-0.5 ${l === 'en' ? activeCls : inactiveCls}`;
+      document.getElementById('mobile-lang-tr').className = `py-1 px-1 ${l === 'tr' ? activeCls : inactiveCls}`;
+      document.getElementById('mobile-lang-en').className = `py-1 px-1 ${l === 'en' ? activeCls : inactiveCls}`;
+
+      document.getElementById('footer-lang-tr').className = l === 'tr' ? 'text-ink font-normal' : 'text-stone hover:text-ink transition-colors';
+      document.getElementById('footer-lang-en').className = l === 'en' ? 'text-ink font-normal' : 'text-stone hover:text-ink transition-colors';
+      document.getElementById('lb-close-label').textContent = SITE_ICERIK.ui.eserler.kapat[l];
+    }
+
+    function renderHome() {
+      const l = state.lang;
+      return `
+        <section class="view-fade">
+          <!-- Hero Yerleştirme Görseli -->
+          <div class="pt-2 sm:pt-4">
+            <figure>
+              <div class="overflow-hidden border border-hairline/80 bg-surface">
+                <img
+                  src="${SITE_ICERIK.heroGorsel}"
+                  alt="${SITE_ICERIK.ui.anaSayfa.heroAltYazi[l]}"
+                  class="w-full h-auto block object-cover"
+                />
+              </div>
+              <figcaption class="mt-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-xs text-stone font-light tracking-[0.02em]">
+                <span>${SITE_ICERIK.ui.anaSayfa.heroAltYazi[l]}</span>
+                <span class="tracking-[0.08em] uppercase text-[11px] text-ink/80">${SITE_ICERIK.sanatci.altBaslik[l]}</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Seçilmiş Seriler Önizleme -->
+          <div class="mt-20 sm:mt-28 pt-12 border-t border-hairline">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-stone mb-10">${SITE_ICERIK.ui.anaSayfa.serilerBaslik[l]}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+              ${SITE_ICERIK.seriler
+                .map(
+                  (seri) => `
+                <article
+                  onclick="navigateTo('works', '${seri.id}')"
+                  class="group cursor-pointer flex flex-col"
+                >
+                  <div class="artwork-frame overflow-hidden border border-hairline/80 bg-surface aspect-[16/10]">
+                    <img
+                      src="${seri.eserler[0].image}"
+                      alt="${seri.baslik[l]}"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="mt-5 flex items-baseline justify-between gap-4">
+                    <h2 class="font-serif text-2xl sm:text-[26px] font-normal text-ink group-hover:opacity-75 transition-opacity">
+                      ${seri.baslik[l]}
+                    </h2>
+                    <span class="text-xs tracking-[0.1em] text-stone font-light shrink-0">${seri.yilAraligi}</span>
+                  </div>
+                  <p class="mt-2.5 text-[14px] leading-relaxed text-stone font-light">
+                    ${seri.kisaOzet[l]}
+                  </p>
+                  <span class="mt-4 inline-flex items-center gap-2 text-xs tracking-[0.12em] uppercase text-ink/80 group-hover:text-ink transition-colors">
+                    ${SITE_ICERIK.ui.anaSayfa.seriyiIncele[l]}
+                    <span class="transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWorks() {
+      const l = state.lang;
+      const activeSeries =
+        SITE_ICERIK.seriler.find((s) => s.id === state.activeSeriesId) || SITE_ICERIK.seriler[0];
+
+      return `
+        <section class="view-fade">
+          <!-- Seri Alt Navigasyonu -->
+          <div class="flex flex-wrap items-center gap-8 pb-5 border-b border-hairline">
+            ${SITE_ICERIK.seriler
+              .map((seri) => {
+                const isActive = seri.id === activeSeries.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectSeries('${seri.id}')"
+                    class="pb-2 -mb-[21px] text-sm sm:text-[15px] tracking-[0.02em] transition-colors border-b ${
+                      isActive
+                        ? 'text-ink border-ink font-normal'
+                        : 'text-stone hover:text-ink border-transparent font-light'
+                    }"
+                  >
+                    ${seri.baslik[l]}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Seri Başlığı ve Küratöryel Metin -->
+          <div class="mt-12 sm:mt-14 max-w-3xl">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h1 class="font-serif text-3xl sm:text-4xl font-light text-ink tracking-[0.01em]">
+                ${activeSeries.baslik[l]}
+              </h1>
+              <span class="text-xs tracking-[0.14em] text-stone font-light">${activeSeries.yilAraligi}</span>
+            </div>
+            <p class="mt-5 text-[15px] leading-[1.8] text-stone font-light">
+              ${activeSeries.metin[l]}
+            </p>
+          </div>
+
+          <!-- Asimetrik Galeri Izgarası (İlk Görsel 2 Sütun Genişliğinde) -->
+          <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
+            ${activeSeries.eserler
+              .map((eser, idx) => {
+                const spanClass = eser.genis ? 'md:col-span-2' : '';
+                const aspectClass = eser.genis ? 'aspect-[16/9]' : 'aspect-square';
+                return `
+                  <figure
+                    onclick="openLightbox(${idx})"
+                    class="group cursor-pointer ${spanClass}"
+                  >
+                    <div class="artwork-frame overflow-hidden border border-hairline/80 bg-surface ${aspectClass}">
+                      <img
+                        src="${eser.image}"
+                        alt="${eser.baslik[l]}"
+                        loading="lazy"
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption class="mt-3.5 flex items-baseline justify-between gap-4">
+                      <div>
+                        <div class="text-[14px] text-ink font-normal group-hover:opacity-75 transition-opacity">
+                          ${eser.baslik[l]}
+                        </div>
+                        <div class="text-xs text-stone font-light mt-0.5">
+                          ${eser.gorunumTuru[l]} · ${eser.boyut}
+                        </div>
+                      </div>
+                      <span class="text-xs tracking-[0.1em] text-stone font-light shrink-0">${eser.yil}</span>
+                    </figcaption>
+                  </figure>
+                `;
+              })
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAbout() {
+      const l = state.lang;
+      return `
+        <section class="view-fade grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Sol Sütun: Atölye Görseli -->
+          <div class="lg:col-span-5">
+            <figure>
+              <div class="overflow-hidden border border-hairline/80 bg-surface">
+                <img
+                  src="${SITE_ICERIK.atolyeGorsel}"
+                  alt="${SITE_ICERIK.ui.hakkinda.atolyeAltYazi[l]}"
+                  class="w-full h-auto block"
+                />
+              </div>
+              <figcaption class="mt-3 text-xs text-stone font-light leading-relaxed">
+                ${SITE_ICERIK.ui.hakkinda.atolyeAltYazi[l]}
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Sağ Sütun: Sanatçı Beyanı ve Biyografi -->
+          <div class="lg:col-span-7 lg:pl-4 space-y-14">
+            <div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-light text-ink mb-6">
+                ${SITE_ICERIK.ui.hakkinda.beyanBaslik[l]}
+              </h1>
+              <div class="space-y-5 text-[15px] leading-[1.85] text-ink/90 font-light">
+                ${SITE_ICERIK.hakkinda.beyan[l].map((p) => `<p>${p}</p>`).join('')}
+              </div>
+            </div>
+
+            <div class="pt-10 border-t border-hairline">
+              <h2 class="text-xs tracking-[0.2em] uppercase text-stone mb-6">
+                ${SITE_ICERIK.ui.hakkinda.biyografiBaslik[l]}
+              </h2>
+              <div class="space-y-4 text-[14.5px] leading-[1.8] text-stone font-light">
+                ${SITE_ICERIK.hakkinda.biyografi[l].map((p) => `<p>${p}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCV() {
+      const l = state.lang;
+      return `
+        <section class="view-fade max-w-4xl">
+          <!-- Yalnızca Yazdırma/PDF Görünümünde Çıkan Üst Bilgi -->
+          <div id="print-cv-header" class="hidden pb-6 mb-8 border-b border-ink/20">
+            <h1 class="font-serif text-3xl font-normal">${SITE_ICERIK.sanatci.ad}</h1>
+            <p class="text-xs text-stone mt-1">${SITE_ICERIK.sanatci.altBaslik[l]} · ${SITE_ICERIK.sanatci.email}</p>
+          </div>
+
+          <!-- Başlık ve PDF İndir Butonu -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-hairline no-print">
+            <div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-light text-ink">${SITE_ICERIK.ui.cv.baslik[l]}</h1>
+              <p class="mt-2 text-xs text-stone font-light">${SITE_ICERIK.sanatci.ad} · ${SITE_ICERIK.sanatci.altBaslik[l]}</p>
+            </div>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="self-start sm:self-auto inline-flex items-center gap-2.5 px-5 py-2.5 border border-ink text-xs tracking-[0.12em] uppercase text-ink hover:bg-ink hover:text-gallery transition-colors"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              ${SITE_ICERIK.ui.cv.pdfButon[l]}
+            </button>
+          </div>
+
+          <!-- CV Bölümleri -->
+          <div class="mt-12 space-y-12">
+            ${SITE_ICERIK.cv
+              .map(
+                (bolum) => `
+              <div class="cv-section">
+                <h2 class="text-[11px] tracking-[0.2em] uppercase text-stone mb-6">${bolum.baslik[l]}</h2>
+                <div class="space-y-4">
+                  ${bolum.maddeler
+                    .map(
+                      (m) => `
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 text-[14.5px] leading-relaxed">
+                      <div class="sm:col-span-2 text-stone font-light tracking-[0.04em]">${m.yil}</div>
+                      <div class="sm:col-span-10 text-ink font-light">${m.metin[l]}</div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+
+          <p class="mt-14 pt-6 border-t border-hairline text-xs text-stone font-light no-print">
+            ${SITE_ICERIK.ui.cv.pdfNot[l]}
+          </p>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      const l = state.lang;
+      const f = SITE_ICERIK.ui.iletisim.form;
+
+      return `
+        <section class="view-fade grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+          <!-- Sol Sütun: Küratöryel Çerçeve ve Doğrudan İletişim -->
+          <div class="lg:col-span-5 space-y-10">
+            <div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-light text-ink mb-5">
+                ${SITE_ICERIK.ui.iletisim.baslik[l]}
+              </h1>
+              <p class="text-[15px] leading-[1.8] text-stone font-light">
+                ${SITE_ICERIK.ui.iletisim.girisMetni[l]}
+              </p>
+            </div>
+
+            <div class="space-y-6 pt-6 border-t border-hairline text-sm font-light">
+              <div>
+                <div class="text-[11px] tracking-[0.18em] uppercase text-stone mb-1.5">
+                  ${SITE_ICERIK.ui.iletisim.epostaEtiket[l]}
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <a href="mailto:${SITE_ICERIK.sanatci.email}" class="text-ink hover:opacity-70 transition-opacity">
+                    ${SITE_ICERIK.sanatci.email}
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyEmail()"
+                    class="text-[11px] tracking-[0.1em] uppercase px-2.5 py-1 border border-hairline text-stone hover:border-ink hover:text-ink transition-colors"
+                  >
+                    ${SITE_ICERIK.ui.iletisim.kopyala[l]}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[11px] tracking-[0.18em] uppercase text-stone mb-1.5">
+                  ${SITE_ICERIK.ui.iletisim.atolyeEtiket[l]}
+                </div>
+                <div class="text-ink">${SITE_ICERIK.sanatci.konum[l]}</div>
+              </div>
+
+              <div>
+                <div class="text-[11px] tracking-[0.18em] uppercase text-stone mb-1.5">
+                  ${SITE_ICERIK.ui.iletisim.sosyalEtiket[l]}
+                </div>
+                <a
+                  href="${SITE_ICERIK.sanatci.instagram.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink hover:opacity-70 transition-opacity"
+                >
+                  ${SITE_ICERIK.sanatci.instagram.etiket} ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Sütun: Minimalist İletişim Formu -->
+          <div class="lg:col-span-7 lg:pl-6">
+            ${
+              state.formSubmitted
+                ? `
+              <div class="p-8 sm:p-10 border border-hairline bg-surface/60">
+                <h2 class="font-serif text-2xl font-normal text-ink">${f.basariBaslik[l]}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-stone font-light">${f.basariMetin[l]}</p>
+                <button
+                  type="button"
+                  onclick="resetContactForm()"
+                  class="mt-6 text-xs tracking-[0.14em] uppercase text-ink border-b border-ink pb-0.5 hover:opacity-70 transition-opacity"
+                >
+                  ${f.yeniMesaj[l]}
+                </button>
+              </div>
+            `
+                : `
+              <form onsubmit="handleContactSubmit(event)" class="space-y-7">
+                <div>
+                  <label class="block text-[11px] tracking-[0.16em] uppercase text-stone mb-1">${f.ad[l]}</label>
+                  <input type="text" required class="minimal-input" />
+                </div>
+                <div>
+                  <label class="block text-[11px] tracking-[0.16em] uppercase text-stone mb-1">${f.eposta[l]}</label>
+                  <input type="email" required class="minimal-input" />
+                </div>
+                <div>
+                  <label class="block text-[11px] tracking-[0.16em] uppercase text-stone mb-1">${f.konu[l]}</label>
+                  <input type="text" required class="minimal-input" />
+                </div>
+                <div>
+                  <label class="block text-[11px] tracking-[0.16em] uppercase text-stone mb-1">${f.mesaj[l]}</label>
+                  <textarea rows="4" required class="minimal-input resize-none"></textarea>
+                </div>
+                <div class="pt-2">
+                  <button
+                    type="submit"
+                    class="px-7 py-3 bg-ink text-gallery text-xs tracking-[0.16em] uppercase hover:bg-ink/85 transition-colors"
+                  >
+                    ${f.gonder[l]}
+                  </button>
+                </div>
+              </form>
+            `
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMain() {
+      const main = document.getElementById('app-main');
+      if (state.view === 'home') main.innerHTML = renderHome();
+      else if (state.view === 'works') main.innerHTML = renderWorks();
+      else if (state.view === 'about') main.innerHTML = renderAbout();
+      else if (state.view === 'cv') main.innerHTML = renderCV();
+      else if (state.view === 'contact') main.innerHTML = renderContact();
+    }
+
+    function renderAll() {
+      renderHeaderAndFooter();
+      renderMain();
+    }
+
+    /* =========================================================================
+       5. LIGHTBOX (TAM EKRAN ESER GÖRÜNÜMÜ)
+       ========================================================================= */
+    function getActiveSeriesArtworks() {
+      const activeSeries =
+        SITE_ICERIK.seriler.find((s) => s.id === state.activeSeriesId) || SITE_ICERIK.seriler[0];
+      return activeSeries.eserler;
+    }
+
+    function openLightbox(index) {
+      state.lightboxOpen = true;
+      state.lightboxIndex = index;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      updateLightboxContent();
+    }
+
+    function closeLightbox() {
+      state.lightboxOpen = false;
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      const list = getActiveSeriesArtworks();
+      state.lightboxIndex = (state.lightboxIndex + delta + list.length) % list.length;
+      updateLightboxContent();
+    }
+
+    function updateLightboxContent() {
+      const l = state.lang;
+      const list = getActiveSeriesArtworks();
+      const item = list[state.lightboxIndex];
+      const pad = (n) => String(n).padStart(2, '0');
+
+      document.getElementById('lb-counter').textContent = `${pad(state.lightboxIndex + 1)} / ${pad(list.length)}`;
+      const img = document.getElementById('lb-img');
+      img.src = item.image;
+      img.alt = item.baslik[l];
+      document.getElementById('lb-title').textContent = item.baslik[l];
+      document.getElementById('lb-year').textContent = item.yil;
+      document.getElementById('lb-meta').textContent = `${item.malzeme[l]} · ${item.boyut} · ${item.gorunumTuru[l]}`;
+    }
+
+    // Klavye kısayolları (Escape, Sol/Sağ Ok)
+    document.addEventListener('keydown', (e) => {
+      if (!state.lightboxOpen) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    // Dokunmatik kaydırma (Swipe) desteği
+    let touchStartX = 0;
+    document.getElementById('lightbox').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById('lightbox').addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        stepLightbox(diff > 0 ? -1 : 1);
+      }
+    }, { passive: true });
+
+    /* =========================================================================
+       6. İLETİŞİM FORMU VE KOPYALAMA YARDIMCILARI
+       ========================================================================= */
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      state.formSubmitted = true;
+      renderMain();
+    }
+
+    function resetContactForm() {
+      state.formSubmitted = false;
+      renderMain();
+    }
+
+    function copyEmail() {
+      const text = SITE_ICERIK.sanatci.email;
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(SITE_ICERIK.ui.iletisim.kopyalandi[state.lang]);
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // İlk yükleme
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
