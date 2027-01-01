@@ -238,27 +238,27 @@
     </div>
 
     <!-- Orta Alan: Görsel ve Oklar -->
-    <div class="relative flex-1 flex items-center justify-center my-4 max-w-6xl w-full mx-auto min-h-0">
+    <div class="relative flex-1 flex items-center justify-center my-3 max-w-6xl w-full mx-auto min-h-0">
       <button
         type="button"
         onclick="stepLightbox(-1)"
         class="absolute left-0 sm:left-2 z-10 p-3 text-ink/70 hover:text-ink transition-colors bg-gallery/70 rounded-full"
-        aria-label="Önceki Eser"
+        aria-label="Önceki Görsel"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
 
-      <div id="lb-image-wrap" class="max-h-[68vh] max-w-[86%] sm:max-w-[80%] flex items-center justify-center">
-        <img id="lb-img" src="" alt="" class="max-h-[68vh] max-w-full object-contain border border-hairline/70" />
+      <div id="lb-image-wrap" class="max-h-[58vh] sm:max-h-[62vh] max-w-[86%] sm:max-w-[80%] flex items-center justify-center">
+        <img id="lb-img" src="" alt="" class="max-h-[58vh] sm:max-h-[62vh] max-w-full object-contain border border-hairline/70" />
       </div>
 
       <button
         type="button"
         onclick="stepLightbox(1)"
         class="absolute right-0 sm:right-2 z-10 p-3 text-ink/70 hover:text-ink transition-colors bg-gallery/70 rounded-full"
-        aria-label="Sonraki Eser"
+        aria-label="Sonraki Görsel"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -266,8 +266,11 @@
       </button>
     </div>
 
+    <!-- Çoklu Açı Önizleme Şeridi (Yalnızca birden fazla açısı olan eserlerde görünür) -->
+    <div id="lb-thumbs" class="hidden max-w-3xl w-full mx-auto pb-3 flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto"></div>
+
     <!-- Alt Künye Bilgisi -->
-    <div class="max-w-3xl w-full mx-auto text-center pt-4 border-t border-hairline">
+    <div class="max-w-3xl w-full mx-auto text-center pt-3 border-t border-hairline">
       <div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
         <h3 id="lb-title" class="font-serif text-xl sm:text-2xl font-normal text-ink"></h3>
         <span id="lb-year" class="text-xs tracking-[0.12em] text-stone"></span>
@@ -287,7 +290,7 @@
        1. MÜZE ESTETİĞİNDE YER TUTUCU GÖRSEL ÜRETİCİ (SVG DATA URI)
        -------------------------------------------------------------------------
        Gerçek eser fotoğraflarınız hazır olduğunda SITE_ICERIK içindeki
-       `image: svgData(...)` satırlarını örneğin `image: 'images/butunde-bir-olmak/01.webp'`
+       `image: svgData(...)` satırlarını `images: ['images/dosya-01.webp', ...]`
        şeklinde değiştirmeniz yeterlidir.
        ========================================================================= */
     function svgData(svgString) {
@@ -343,27 +346,22 @@
             <polygon points="210,840 1390,840 1445,868 255,868" fill="#000000" opacity="0.06"/>
 
             <!-- Modüler Seramik Yerleştirme Grubu -->
-            <!-- Sol Form -->
             <ellipse cx="445" cy="698" rx="76" ry="12" fill="#000" opacity="0.09"/>
             <path d="M388,696 C382,615 398,530 422,492 C436,470 458,470 472,492 C496,530 510,615 502,696 Z" fill="url(#clay1)"/>
             <ellipse cx="445" cy="492" rx="26" ry="7" fill="#B5ACA0"/>
 
-            <!-- Orta-Sol Modüler Blok -->
             <ellipse cx="645" cy="698" rx="88" ry="13" fill="#000" opacity="0.1"/>
             <path d="M578,696 L592,438 C595,418 695,418 698,438 L712,696 Z" fill="url(#clay2)"/>
             <path d="M598,558 Q645,570 692,558" fill="none" stroke="#C5BEB2" stroke-width="1.5"/>
             <ellipse cx="645" cy="436" rx="52" ry="11" fill="#E6E2DA"/>
 
-            <!-- Merkez Odak: Koyu Demir Oksitli Form -->
             <ellipse cx="835" cy="698" rx="72" ry="12" fill="#000" opacity="0.13"/>
             <path d="M780,696 C774,600 788,480 812,388 C822,368 848,368 858,388 C882,480 896,600 890,696 Z" fill="url(#clayDark)"/>
             <ellipse cx="835" cy="388" rx="23" ry="6" fill="#2A2724"/>
 
-            <!-- Orta-Sağ Form -->
             <ellipse cx="1015" cy="698" rx="82" ry="12" fill="#000" opacity="0.09"/>
             <path d="M950,696 C944,620 960,550 982,505 C1000,478 1032,478 1048,505 C1072,550 1084,620 1078,696 Z" fill="url(#clay2)"/>
 
-            <!-- Sağ Alçak Modüler Parça -->
             <ellipse cx="1185" cy="698" rx="68" ry="10" fill="#000" opacity="0.08"/>
             <path d="M1132,696 C1130,645 1140,595 1160,565 L1210,565 C1230,595 1240,645 1238,696 Z" fill="url(#clay1)"/>
             <ellipse cx="1185" cy="565" rx="25" ry="6" fill="#C4BCB0"/>
@@ -392,29 +390,24 @@
             <rect y="580" width="1600" height="240" fill="${floorGrad}"/>
             <line x1="0" y1="580" x2="1600" y2="580" stroke="#D7D2C8" stroke-width="1.2"/>
 
-            <!-- Üçlü Galeri Kaidesi -->
             <rect x="240" y="595" width="320" height="175" fill="#F6F4EF" stroke="#DCD7CD"/>
             <rect x="640" y="555" width="320" height="215" fill="#F6F4EF" stroke="#DCD7CD"/>
             <rect x="1040" y="595" width="320" height="175" fill="#F6F4EF" stroke="#DCD7CD"/>
 
-            <!-- Sol Küme -->
             <ellipse cx="400" cy="595" rx="85" ry="10" fill="#000" opacity="0.08"/>
             <path d="M342,595 C338,520 356,435 380,410 L420,410 C444,435 462,520 458,595 Z" fill="url(#p1)"/>
             <path d="M362,488 Q400,498 438,488" fill="none" stroke="#B6AFA2" stroke-width="1.2"/>
 
-            <!-- Merkez Küme (Birleşik Modüller) -->
             <ellipse cx="800" cy="555" rx="95" ry="12" fill="#000" opacity="0.1"/>
             <path d="M726,555 C722,475 740,360 768,315 L796,315 L796,555 Z" fill="url(#p2)"/>
             <path d="M804,555 L804,340 L836,340 C862,380 878,475 874,555 Z" fill="url(#p1)"/>
 
-            <!-- Sağ Küme -->
             <ellipse cx="1200" cy="595" rx="80" ry="10" fill="#000" opacity="0.08"/>
             <path d="M1146,595 C1140,515 1160,445 1185,422 L1215,422 C1240,445 1260,515 1254,595 Z" fill="url(#p2)"/>
           </svg>
         `);
       }
 
-      // Series 2: Bütünün Bir Parçası - Duvar + Kaide Modüler Dizilim
       return svgData(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820">
           <defs>
@@ -435,7 +428,6 @@
           <rect y="590" width="1600" height="230" fill="#E3DFD6"/>
           <line x1="0" y1="590" x2="1600" y2="590" stroke="#D4CFC4" stroke-width="1.2"/>
 
-          <!-- Duvar Üzeri Modüler Seramik Izgara (9 Parça) -->
           <g fill="url(#m1)" stroke="#CBC4B8" stroke-width="1">
             <rect x="440" y="135" width="165" height="115" rx="2"/>
             <rect x="635" y="135" width="165" height="115" rx="2"/>
@@ -448,7 +440,6 @@
             <rect x="1025" y="275" width="135" height="115" rx="2"/>
           </g>
 
-          <!-- Alçak Galeri Platformu -->
           <rect x="380" y="560" width="840" height="165" fill="#F7F5F0" stroke="#DCD7CD"/>
           <ellipse cx="620" cy="560" rx="70" ry="9" fill="#000" opacity="0.09"/>
           <ellipse cx="800" cy="560" rx="70" ry="9" fill="#000" opacity="0.09"/>
@@ -480,7 +471,6 @@
               </linearGradient>
             </defs>
             <rect width="1000" height="1000" fill="url(#dgrad)"/>
-            <!-- Sır akışı ve pişirim yüzeyi çizgileri -->
             <path d="M0,260 Q260,210 520,280 T1000,240" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
             <path d="M0,480 Q320,530 610,460 T1000,510" fill="none" stroke="#191918" stroke-opacity="0.12" stroke-width="2"/>
             <path d="M0,710 Q280,660 560,730 T1000,690" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5"/>
@@ -513,7 +503,6 @@
             <rect width="1000" height="1000" fill="url(#bg)"/>
             <line x1="0" y1="790" x2="1000" y2="790" stroke="#D5D0C6" stroke-width="1"/>
             <ellipse cx="500" cy="802" rx="195" ry="20" fill="#000" opacity="0.09"/>
-            <!-- İki parçalı bütünleşik form -->
             <path d="M350,795 C338,610 365,375 415,245 L488,245 L488,795 Z" fill="url(#bodyL)"/>
             <path d="M512,795 L512,265 L585,265 C635,385 660,610 650,795 Z" fill="url(#bodyR)"/>
           </svg>
@@ -537,7 +526,6 @@
             <rect width="1000" height="1000" fill="url(#bgM)"/>
             <line x1="0" y1="790" x2="1000" y2="790" stroke="#D5D0C6" stroke-width="1"/>
             <ellipse cx="500" cy="802" rx="220" ry="18" fill="#000" opacity="0.09"/>
-            <!-- Üst üste geçmeli kalıp döküm modüller -->
             <rect x="330" y="610" width="340" height="185" rx="4" fill="url(#modG)"/>
             <rect x="360" y="425" width="280" height="178" rx="4" fill="url(#modG)"/>
             <rect x="395" y="265" width="210" height="152" rx="4" fill="url(#modG)"/>
@@ -547,7 +535,6 @@
         `);
       }
 
-      // Varsayılan: Heykelsi tekil seramik form
       return svgData(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
           <defs>
@@ -585,25 +572,17 @@
             </linearGradient>
           </defs>
           <rect width="900" height="1120" fill="url(#stWall)"/>
-
-          <!-- Pencere ışığı gölgesi -->
           <polygon points="0,0 520,0 900,520 900,1120 0,1120" fill="#FFFFFF" opacity="0.22"/>
-
-          <!-- Üst Raf: Alçı Kalıplar -->
           <rect x="90" y="340" width="720" height="16" fill="#D4CEC3"/>
           <rect x="150" y="185" width="145" height="155" fill="url(#plaster)" stroke="#CFCAC0"/>
           <line x1="222" y1="185" x2="222" y2="340" stroke="#BDB7AC" stroke-width="1.5"/>
           <rect x="330" y="210" width="175" height="130" fill="url(#plaster)" stroke="#CFCAC0"/>
           <path d="M565,340 C560,275 578,225 605,210 L645,210 C672,225 690,275 685,340 Z" fill="#C6BEB0"/>
-
-          <!-- Orta Raf: Sır Denemeleri ve Ham Dökümler -->
           <rect x="90" y="640" width="720" height="16" fill="#D4CEC3"/>
           <path d="M165,640 L175,495 L255,495 L265,640 Z" fill="#5A544D"/>
           <path d="M315,640 C310,565 326,480 365,455 C404,480 420,565 415,640 Z" fill="#DED8CD"/>
           <rect x="475" y="540" width="90" height="100" fill="#9E9689"/>
           <rect x="585" y="520" width="110" height="120" fill="url(#plaster)" stroke="#CFCAC0"/>
-
-          <!-- Alt Tezgâh -->
           <rect x="90" y="930" width="720" height="20" fill="#CFC9BD"/>
           <rect x="190" y="790" width="210" height="140" fill="url(#plaster)" stroke="#CFCAC0"/>
           <path d="M490,930 C482,845 505,765 550,745 C595,765 618,845 610,930 Z" fill="#B5ADA0"/>
@@ -615,7 +594,8 @@
        2. TEK MERKEZLİ İÇERİK DOSYASI (SITE_ICERIK)
        -------------------------------------------------------------------------
        Yeni eser, sergi veya metin eklemek için yalnızca bu nesneyi düzenleyin.
-       Tasarım ve dil geçişleri tüm değişiklikleri otomatik olarak yansıtır.
+       Çok açılı eserlerde `images: ['images/dosya-01.webp', ...]` dizisini
+       kullanın; ilk görsel vitrin kapağı olur, diğerleri galeri içinde açılır.
        ========================================================================= */
     const SITE_ICERIK = {
       sanatci: {
@@ -660,6 +640,8 @@
         },
         eserler: {
           kapat: { tr: 'Kapat', en: 'Close' },
+          aci: { tr: 'Açı', en: 'View' },
+          aciSayisi: { tr: 'açı', en: 'views' },
         },
         hakkinda: {
           beyanBaslik: { tr: 'Sanatçı Beyanı', en: 'Artist Statement' },
@@ -818,17 +800,22 @@
           },
           eserler: [
             {
-              id: 'bbp-01',
-              genis: true,
-              baslik: { tr: 'Bütünün Bir Parçası — Duvar ve Kaide Yerleştirmesi', en: 'Part of the Whole — Wall & Plinth Installation' },
-              yil: '2025',
-              gorunumTuru: { tr: 'Yerleştirme Görünümü', en: 'Installation View' },
+              id: 'butunun-bir-parcasi-03',
+              baslik: { tr: 'Bütünün Bir Parçası Olmak III', en: 'Being Part of the Whole III' },
+              yil: '2023',
+              gorunumTuru: { tr: 'Tekil Eser', en: 'Individual Work' },
               malzeme: {
-                tr: 'Modüler döküm porselen ve demir oksitli taş çamuru, 1240°C',
-                en: 'Modular slip-cast porcelain and iron-oxide stoneware, 1240°C',
+                tr: 'Kalıp ve elle şekillendirme, 1050°C',
+                en: 'Mold-forming and hand-building, 1050°C',
               },
-              boyut: '180 × 240 × 45 cm (Yerleştirme / Installation)',
-              image: createInstallationSVG('series2'),
+              boyut: '17 × 14 × 16 cm',
+              images: [
+                'images/butunun-bir-parcasi-03-01.webp',
+                'images/butunun-bir-parcasi-03-02.webp',
+                'images/butunun-bir-parcasi-03-03.webp',
+                'images/butunun-bir-parcasi-03-04.webp',
+                'images/butunun-bir-parcasi-03-05.webp',
+              ],
             },
             {
               id: 'bbp-02',
@@ -889,6 +876,19 @@
               },
               boyut: 'Detay görünümü / Detail view',
               image: createArtworkSVG('detail', { c1: '#7E786F', c2: '#555049', c3: '#34312D' }),
+            },
+            {
+              id: 'bbp-01',
+              genis: true,
+              baslik: { tr: 'Bütünün Bir Parçası — Duvar ve Kaide Yerleştirmesi', en: 'Part of the Whole — Wall & Plinth Installation' },
+              yil: '2025',
+              gorunumTuru: { tr: 'Yerleştirme Görünümü', en: 'Installation View' },
+              malzeme: {
+                tr: 'Modüler döküm porselen ve demir oksitli taş çamuru, 1240°C',
+                en: 'Modular slip-cast porcelain and iron-oxide stoneware, 1240°C',
+              },
+              boyut: '180 × 240 × 45 cm (Yerleştirme / Installation)',
+              image: createInstallationSVG('series2'),
             },
           ],
         },
@@ -1014,16 +1014,29 @@
     };
 
     /* =========================================================================
-       3. UYGULAMA DURUMU (STATE) VE YÖNLENDİRME
+       3. UYGULAMA DURUMU (STATE), GÖRSEL YARDIMCILARI VE YÖNLENDİRME
        ========================================================================= */
     const state = {
       lang: 'tr',
       view: 'home', // 'home' | 'works' | 'about' | 'cv' | 'contact'
       activeSeriesId: SITE_ICERIK.seriler[0].id,
       lightboxOpen: false,
-      lightboxIndex: 0,
+      lightboxWorkIndex: 0,
+      lightboxPhotoIndex: 0,
       formSubmitted: false,
     };
+
+    // Tekil görsel (`image`) veya çoklu açı (`images`) listesini birleştirir
+    function getArtworkImages(eser) {
+      if (Array.isArray(eser.images) && eser.images.length > 0) {
+        return eser.images;
+      }
+      return eser.image ? [eser.image] : [];
+    }
+
+    function getCoverImage(eser) {
+      return getArtworkImages(eser)[0] || '';
+    }
 
     // Dil değiştir
     function setLanguage(lang) {
@@ -1161,9 +1174,9 @@
                   onclick="navigateTo('works', '${seri.id}')"
                   class="group cursor-pointer flex flex-col"
                 >
-                  <div class="artwork-frame overflow-hidden border border-hairline/80 bg-surface aspect-[16/10]">
+                  <div class="artwork-frame overflow-hidden border border-hairline/80 bg-surface aspect-[4/3]">
                     <img
-                      src="${seri.eserler[0].image}"
+                      src="${getCoverImage(seri.eserler[0])}"
                       alt="${seri.baslik[l]}"
                       class="w-full h-full object-cover"
                     />
@@ -1233,20 +1246,26 @@
             </p>
           </div>
 
-          <!-- Asimetrik Galeri Izgarası (İlk Görsel 2 Sütun Genişliğinde) -->
+          <!-- Asimetrik Galeri Izgarası -->
           <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
             ${activeSeries.eserler
               .map((eser, idx) => {
+                const photos = getArtworkImages(eser);
                 const spanClass = eser.genis ? 'md:col-span-2' : '';
                 const aspectClass = eser.genis ? 'aspect-[16/9]' : 'aspect-square';
+                const angleTag =
+                  photos.length > 1
+                    ? ` · ${photos.length} ${SITE_ICERIK.ui.eserler.aciSayisi[l]}`
+                    : '';
+
                 return `
                   <figure
-                    onclick="openLightbox(${idx})"
+                    onclick="openLightbox(${idx}, 0)"
                     class="group cursor-pointer ${spanClass}"
                   >
                     <div class="artwork-frame overflow-hidden border border-hairline/80 bg-surface ${aspectClass}">
                       <img
-                        src="${eser.image}"
+                        src="${photos[0]}"
                         alt="${eser.baslik[l]}"
                         loading="lazy"
                         class="w-full h-full object-cover"
@@ -1258,7 +1277,7 @@
                           ${eser.baslik[l]}
                         </div>
                         <div class="text-xs text-stone font-light mt-0.5">
-                          ${eser.gorunumTuru[l]} · ${eser.boyut}
+                          ${eser.gorunumTuru[l]} · ${eser.boyut}${angleTag}
                         </div>
                       </div>
                       <span class="text-xs tracking-[0.1em] text-stone font-light shrink-0">${eser.yil}</span>
@@ -1503,7 +1522,7 @@
     }
 
     /* =========================================================================
-       5. LIGHTBOX (TAM EKRAN ESER GÖRÜNÜMÜ)
+       5. LIGHTBOX (TAM EKRAN ESER VE ÇOKLU AÇI GÖRÜNÜMÜ)
        ========================================================================= */
     function getActiveSeriesArtworks() {
       const activeSeries =
@@ -1511,9 +1530,10 @@
       return activeSeries.eserler;
     }
 
-    function openLightbox(index) {
+    function openLightbox(workIndex, photoIndex = 0) {
       state.lightboxOpen = true;
-      state.lightboxIndex = index;
+      state.lightboxWorkIndex = workIndex;
+      state.lightboxPhotoIndex = photoIndex;
       const lb = document.getElementById('lightbox');
       lb.classList.remove('hidden');
       lb.classList.add('flex');
@@ -1529,22 +1549,80 @@
       document.body.style.overflow = '';
     }
 
+    function selectLightboxPhoto(photoIndex) {
+      state.lightboxPhotoIndex = photoIndex;
+      updateLightboxContent();
+    }
+
     function stepLightbox(delta) {
       const list = getActiveSeriesArtworks();
-      state.lightboxIndex = (state.lightboxIndex + delta + list.length) % list.length;
+      const currentPhotos = getArtworkImages(list[state.lightboxWorkIndex]);
+
+      if (delta > 0) {
+        if (state.lightboxPhotoIndex + 1 < currentPhotos.length) {
+          state.lightboxPhotoIndex += 1;
+        } else {
+          state.lightboxWorkIndex = (state.lightboxWorkIndex + 1) % list.length;
+          state.lightboxPhotoIndex = 0;
+        }
+      } else {
+        if (state.lightboxPhotoIndex - 1 >= 0) {
+          state.lightboxPhotoIndex -= 1;
+        } else {
+          state.lightboxWorkIndex = (state.lightboxWorkIndex - 1 + list.length) % list.length;
+          const prevPhotos = getArtworkImages(list[state.lightboxWorkIndex]);
+          state.lightboxPhotoIndex = Math.max(0, prevPhotos.length - 1);
+        }
+      }
+
       updateLightboxContent();
     }
 
     function updateLightboxContent() {
       const l = state.lang;
       const list = getActiveSeriesArtworks();
-      const item = list[state.lightboxIndex];
+      const item = list[state.lightboxWorkIndex];
+      const photos = getArtworkImages(item);
+      const currentPhoto = photos[state.lightboxPhotoIndex] || photos[0] || '';
       const pad = (n) => String(n).padStart(2, '0');
 
-      document.getElementById('lb-counter').textContent = `${pad(state.lightboxIndex + 1)} / ${pad(list.length)}`;
+      const workCounter = `${pad(state.lightboxWorkIndex + 1)} / ${pad(list.length)}`;
+      const angleCounter =
+        photos.length > 1
+          ? `  ·  ${SITE_ICERIK.ui.eserler.aci[l]} ${state.lightboxPhotoIndex + 1} / ${photos.length}`
+          : '';
+      document.getElementById('lb-counter').textContent = `${workCounter}${angleCounter}`;
+
       const img = document.getElementById('lb-img');
-      img.src = item.image;
+      img.src = currentPhoto;
       img.alt = item.baslik[l];
+
+      const thumbsWrap = document.getElementById('lb-thumbs');
+      if (photos.length > 1) {
+        thumbsWrap.classList.remove('hidden');
+        thumbsWrap.innerHTML = photos
+          .map(
+            (src, idx) => `
+            <button
+              type="button"
+              onclick="selectLightboxPhoto(${idx})"
+              class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 overflow-hidden border transition-all ${
+                idx === state.lightboxPhotoIndex
+                  ? 'border-ink opacity-100'
+                  : 'border-hairline opacity-50 hover:opacity-90'
+              }"
+              aria-label="${SITE_ICERIK.ui.eserler.aci[l]} ${idx + 1}"
+            >
+              <img src="${src}" alt="" class="w-full h-full object-cover" />
+            </button>
+          `
+          )
+          .join('');
+      } else {
+        thumbsWrap.classList.add('hidden');
+        thumbsWrap.innerHTML = '';
+      }
+
       document.getElementById('lb-title').textContent = item.baslik[l];
       document.getElementById('lb-year').textContent = item.yil;
       document.getElementById('lb-meta').textContent = `${item.malzeme[l]} · ${item.boyut} · ${item.gorunumTuru[l]}`;
